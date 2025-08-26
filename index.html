@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Development Showcase</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <h2>WebDev Showcase</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#quiz">Quiz</a></li>
+                <li><a href="#carousel">Gallery</a></li>
+                <li><a href="#api">Weather</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Quiz Section -->
+        <section id="quiz" class="section quiz-section">
+            <div class="container">
+                <h2 class="section-title">Interactive JavaScript Quiz</h2>
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h3 id="question">Question will appear here</h3>
+                        <div class="progress-bar">
+                            <div class="progress" id="progress"></div>
+                        </div>
+                        <span class="question-counter" id="question-counter">1 of 5</span>
+                    </div>
+                    <div class="quiz-body">
+                        <ul id="answers" class="answers-list">
+                            <!-- Answers will be populated by JavaScript -->
+                        </ul>
+                    </div>
+                    <div class="quiz-footer">
+                        <button id="submit-btn" class="btn btn-primary" disabled>Submit Answer</button>
+                        <button id="next-btn" class="btn btn-secondary" style="display: none;">Next Question</button>
+                    </div>
+                </div>
+                
+                <!-- Quiz Results -->
+                <div id="quiz-results" class="quiz-results" style="display: none;">
+                    <h3>Quiz Complete!</h3>
+                    <p id="final-score"></p>
+                    <button id="restart-btn" class="btn btn-primary">Restart Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Image Carousel Section -->
+        <section id="carousel" class="section carousel-section">
+            <div class="container">
+                <h2 class="section-title">Interactive Image Gallery</h2>
+                <div class="carousel-container">
+                    <div class="carousel-wrapper">
+                        <button class="carousel-btn prev-btn" id="prev-btn">&lt;</button>
+                        <div class="carousel-track-container">
+                            <div class="carousel-track" id="carousel-track">
+                                <div class="carousel-slide active">
+                                    <img src="images/photo-1692264438297-e1e38a867d02.jpg" alt="Nature 1">
+                                    <div class="slide-content">
+                                        <h3>Beautiful Landscape</h3>
+                                        <p>Stunning natural scenery captured in high definition</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="images/images.jpg" alt="Nature 2">
+                                    <div class="slide-content">
+                                        <h3>Mountain Vista</h3>
+                                        <p>Breathtaking mountain views from around the world</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="images/images (1).jpg" alt="Nature 3">
+                                    <div class="slide-content">
+                                        <h3>Ocean Waves</h3>
+                                        <p>Peaceful ocean scenes with crystal clear waters</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="images/istockphoto-1339751014-612x612.jpg" alt="Nature 4">
+                                    <div class="slide-content">
+                                        <h3>Forest Path</h3>
+                                        <p>Mysterious forest trails leading to adventure</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-slide">
+                                    <img src="images/istockphoto-1352918375-612x612.jpg" alt="Nature 5">
+                                    <div class="slide-content">
+                                        <h3>Desert Sunset</h3>
+                                        <p>Golden hour magic in vast desert landscapes</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-btn next-btn" id="next-btn">&gt;</button>
+                    </div>
+                    <div class="carousel-indicators">
+                        <button class="indicator active" data-slide="0"></button>
+                        <button class="indicator" data-slide="1"></button>
+                        <button class="indicator" data-slide="2"></button>
+                        <button class="indicator" data-slide="3"></button>
+                        <button class="indicator" data-slide="4"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- API Data Section -->
+        <section id="api" class="section api-section">
+            <div class="container">
+                <h2 class="section-title">Live Weather & Joke API</h2>
+                <div class="api-grid">
+                    <!-- Weather Widget -->
+                    <div class="api-card weather-card">
+                        <h3>Current Weather</h3>
+                        <div class="weather-input">
+                            <input type="text" id="city-input" placeholder="Enter city name...">
+                            <button id="get-weather" class="btn btn-primary">Get Weather</button>
+                        </div>
+                        <div id="weather-data" class="weather-data" style="display: none;">
+                            <div class="weather-icon">
+                                <img id="weather-icon" src="" alt="Weather Icon">
+                            </div>
+                            <div class="weather-info">
+                                <h4 id="city-name"></h4>
+                                <p class="temperature" id="temperature"></p>
+                                <p class="description" id="weather-description"></p>
+                                <div class="weather-details">
+                                    <span>Feels like: <span id="feels-like"></span></span>
+                                    <span>Humidity: <span id="humidity"></span>%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="weather-error" class="error-message" style="display: none;">
+                            <p>Unable to fetch weather data. Please try again.</p>
+                        </div>
+                    </div>
+
+                    <!-- Joke Widget -->
+                    <div class="api-card joke-card">
+                        <h3>Random Joke Generator</h3>
+                        <div id="joke-container" class="joke-container">
+                            <p id="joke-text">Click the button to get a random joke!</p>
+                        </div>
+                        <button id="get-joke" class="btn btn-secondary">Get New Joke</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Advanced Web Development Showcase. Built with HTML, CSS & JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
